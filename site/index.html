@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote desk</title>
+<meta name="description" content="Demo of an AI agent that turns order emails into checked quotes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Quote desk</h1>
+    <p>An AI agent that turns order emails into quotes. You approve them.</p>
+  </div>
+  <p class="mode" id="mode" role="status"></p>
+</header>
+<main>
+  <nav class="inbox" aria-label="Inbox">
+    <h2>Inbox</h2>
+    <ul id="inbox"></ul>
+  </nav>
+  <section class="work" aria-label="Email and quote">
+    <article class="mail" id="mail"></article>
+    <form class="mail write" id="write" hidden>
+      <h2>Write an order email</h2>
+      <p class="hint">Do not include personal data. The catalog sells coffee, milk, cups, lids, napkins, syrup and tea.</p>
+      <label for="w-subject">Subject</label><input id="w-subject" maxlength="160" required value="Order">
+      <label for="w-body">Message</label><textarea id="w-body" maxlength="3000" rows="6" required placeholder="Can I get 4 bags of house blend and a case of oat milk?"></textarea>
+    </form>
+    <div class="go"><button id="run" type="button">Prepare the quote</button><span id="status" role="status"></span></div>
+    <div id="result" aria-live="polite"></div>
+  </section>
+  <aside class="log" aria-label="What the agent did">
+    <h2>What the agent did</h2>
+    <p class="hint" id="log-empty">Each step appears here while it works, with the exact data it used.</p>
+    <ol id="log"></ol>
+  </aside>
+</main>
+<footer>Harbour Row Supply is an invented company. Nothing you approve here is sent.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

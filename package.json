@@ -1,0 +1,10 @@
+{
+  "name": "quote-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo AI agent that turns order emails into quotes, with the rules enforced in code.",
+  "type": "module",
+  "engines": { "node": ">=22.9" },
+  "scripts": { "start": "node --env-file-if-exists=.env server.mjs", "test": "node --test" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.25.0" }
+}

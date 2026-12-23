@@ -1,0 +1,52 @@
+:root{--ink:#16233b;--soft:#56627a;--page:#e8edf2;--card:#fff;--line:#d5dde6;--mark:#ffe169;--ready:#17734a;--ask:#2453b8;--person:#b8341b;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ask);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:28px 32px 20px;max-width:1480px;margin:auto}
+h1{font-size:34px;line-height:1.05;letter-spacing:-.025em;font-weight:700}
+.top p{color:var(--soft);margin-top:4px}.top .mode{font-size:14px;text-align:right;max-width:34ch}
+main{display:grid;grid-template-columns:264px minmax(0,1fr) 336px;gap:20px;padding:0 32px 32px;max-width:1480px;margin:auto;align-items:start}
+h2{font-size:17px;font-weight:600}
+.inbox h2,.log h2{padding:10px 0}
+.inbox button{display:block;width:100%;min-height:56px;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;cursor:pointer;transition:background .15s}
+.inbox button:hover{background:#dbe3eb}.inbox button[aria-current=true]{background:var(--ink);color:#fff}
+.inbox b{display:block;font-weight:600}.inbox span{font-size:14px;color:var(--soft)}.inbox [aria-current=true] span{color:#cbd5e4}
+.mail{background:var(--card);border-radius:10px;padding:24px 28px}
+.mail h2{font-size:23px;letter-spacing:-.015em;line-height:1.2}
+.mail .who{color:var(--soft);font-size:15px;margin:4px 0 18px;overflow-wrap:anywhere}
+.mail .body{white-space:pre-wrap;font-size:17px;max-width:62ch;overflow-wrap:anywhere}
+mark{color:inherit;border-radius:3px;padding:1px 2px;margin:0 -2px;background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 0/100% 100%;animation:sweep .55s var(--ease) both;animation-delay:calc(var(--i)*180ms);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.on{box-shadow:0 0 0 2px var(--ink)}
+@keyframes sweep{from{background-size:0 100%}}
+.write label{display:block;font-weight:600;margin:14px 0 6px}.write input,.write textarea{width:100%;border:1px solid #8794a8;border-radius:6px;padding:10px 12px;background:#fff}
+.hint{color:var(--soft);font-size:15px}
+.go{display:flex;align-items:center;gap:16px;margin:18px 0;flex-wrap:wrap}
+.go button,.act button{min-height:48px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:600;padding:0 22px;cursor:pointer;transition:background .15s,transform .15s}
+.go button:hover,.act button:hover{background:#283a5c}.go button:active,.act button:active{transform:translateY(1px)}button:disabled{background:#67748b;cursor:default}
+#status{color:var(--soft)}
+.quote,.reply{background:var(--card);border-radius:10px;padding:24px 28px;margin-bottom:18px;animation:rise .45s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.quote h3,.reply h3{font-size:19px;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:12px 0 0}
+th{font-size:14px;font-weight:500;color:var(--soft);text-align:right;padding:6px 0;border-bottom:1.5px solid var(--ink)}
+td{text-align:right;padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-right:12px}td small{display:block;color:var(--soft);font-size:14px}
+tbody tr{animation:rise .45s var(--ease) both;animation-delay:calc(var(--i)*180ms + 120ms)}tbody tr:hover{background:#fff8d6}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 24px;margin-top:14px}.sum dd{margin:0;text-align:right}.sum .t{font-size:25px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.issues{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;color:var(--person);font-weight:500}
+.issues li{padding:3px 0}
+.reply .out{font-weight:600;font-size:19px;color:var(--c)}.reply .why{color:var(--soft);margin:2px 0 16px}
+.reply .text{white-space:pre-wrap;border-top:1px solid var(--line);padding-top:16px;overflow-wrap:anywhere}
+.act{margin-top:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.log li{padding:12px 0;border-top:1px solid #c5d0dc;animation:rise .35s var(--ease) both}
+.log .n{font-weight:600}.log .d{font-size:15px;color:var(--soft);overflow-wrap:anywhere}.log .no .n,.log .no .d{color:var(--person)}
+.log details{margin-top:4px;font-size:14px}.log summary{cursor:pointer;padding:6px 0;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.log pre{margin:4px 0 0;background:#fff;border-radius:6px;padding:10px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}
+footer{padding:0 32px 32px;max-width:1480px;margin:auto;color:var(--soft);font-size:14px}
+@media(max-width:1180px){main{grid-template-columns:232px minmax(0,1fr)}.log{grid-column:2}}
+@media(max-width:760px){.top{display:block;padding:20px 16px 12px}.top .mode{text-align:left;margin-top:8px;max-width:none}main{grid-template-columns:minmax(0,1fr);padding:0 16px 24px;gap:14px}.log{grid-column:1}.mail,.quote,.reply{padding:18px 16px}
+.inbox h2{padding:4px 0}.inbox ul{display:grid;grid-template-columns:1fr 1fr;gap:6px}.inbox button{height:100%;background:#dbe3eb;padding:8px 10px}.inbox button[aria-current=true]{background:var(--ink)}.inbox b{font-size:15px;line-height:1.25}.inbox span{display:none}
+footer{padding:0 16px 24px}.unit{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
